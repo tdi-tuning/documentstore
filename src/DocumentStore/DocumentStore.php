@@ -9,14 +9,14 @@ class DocumentStore
     /**
      * Dropbox manager instance
      *
-     * @var DocumentStore\Dropbox\DropboxManager
+     * @var DropboxManager
      */
     protected $dropboxManager;
 
     /**
      * Database storage manager instance
      *
-     * @var DocumentStore\DBStorageManager
+     * @var DBStorageManager
      */
     protected $dbStorageManager;
     
@@ -24,8 +24,8 @@ class DocumentStore
     /**
      * Create a new DocumentStore instance
      *
-     * @param  DocumentStore\Dropbox\DropboxManager $dropboxManager Dropbox manager instance
-     * @param  DocumentStore\DBStorageManager $dbStorageManager Database storage manager instance
+     * @param DropboxManager $dropboxManager Dropbox manager instance
+     * @param  DBStorageManager $dbStorageManager Database storage manager instance
      * @return void
      */
     public function __construct(DropboxManager $dropboxManager, DBStorageManager $dbStorageManager)
@@ -107,7 +107,7 @@ class DocumentStore
             if ($this->isDeleted($path)) return false;
         }
 
-        $mime = \Defr\MimeType::get($path);
+        $mime = \Defr\PhpMimeType\MimeType::get($path);
         $stream = $this->dropboxManager->download($path, $rev);
         return [$stream, $mime];
     }

@@ -1,15 +1,19 @@
 <?php
 
+namespace Tests\Unit\Dropbox;
+
+use PHPUnit\Framework\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use DocumentStore\Dropbox\DropboxHTTPHandler;
 
+class DropboxHTTPHandlerTest extends TestCase {
 
-class DropboxHTTPHandlerTest extends PHPUnit_Framework_TestCase {
+    private $httpHandler;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -22,11 +26,9 @@ class DropboxHTTPHandlerTest extends PHPUnit_Framework_TestCase {
         $this->httpHandler = new DropboxHTTPHandler('test', $client);
     }
 
-    /**
-     * @expectedException GuzzleHttp\Exception\ClientException
-     */
     public function testPostGoesThroughAndThrow()
     {
+        $this->expectException(\GuzzleHttp\Exception\ClientException::class);
         $response = $this->httpHandler->post('url', 'params');
         $this->assertEquals($response->getStatusCode(), 200);
         $response = $this->httpHandler->post('url', 'params');

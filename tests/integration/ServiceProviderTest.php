@@ -1,23 +1,24 @@
 <?php
 
-require_once __DIR__.'/../LaravelTestCase.php';
+namespace Tests\Integration;
 
+use Tests\LaravelTestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Middleware;
-
 use DocumentStore\Dropbox\DropboxHTTPHandler;
 use DocumentStore\Models\File;
-
+use Illuminate\Support\Facades\App;
+use DocumentStore;
 
 class ServiceProviderTest extends LaravelTestCase
 {
 
     private $container = [];
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -1,29 +1,31 @@
 <?php
 
-require_once __DIR__.'/../LaravelTestCase.php';
-require_once __DIR__.'/../Meta.php';
+namespace Tests\EndToEnd;
 
+use Tests\LaravelTestCase;
+use Tests\Meta;
+use Illuminate\Support\Facades\Config;
+use DocumentStore;
 
 class FullTest extends LaravelTestCase
 {
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
-        $this->artisan('migrate', [
-            '--database' => 'testbench',
-            '--realpath' => realpath(__DIR__.'/../migrations')
-        ]);
+        $this->loadMigrationsFrom(realpath(__DIR__.'/../migrations'));
     }
 
     protected function getEnvironmentSetUp($app)
     {
         parent::getEnvironmentSetUp($app);
-        $app['config']->set('docstore.access_token', '');
+        $app['config']->set('docstore.access_token', env('DROPBOX_ACCESS_TOKEN'));
     }
 
     public function testCreateDelete()
     {
-        if (!Config::get('docstore.access_token')) return;
+        if (!Config::get('docstore.access_token')) {
+            $this->markTestSkipped('Dropbox access token not configured, specify DROPBOX_ACCESS_TOKEN=... when running tests');
+        }
         
         $meta = new Meta;
         $meta->user_id = 1;
@@ -45,7 +47,9 @@ class FullTest extends LaravelTestCase
 
     public function testAll()
     {
-        if (!Config::get('docstore.access_token')) return;
+        if (!Config::get('docstore.access_token')) {
+            $this->markTestSkipped('Dropbox access token not configured, specify DROPBOX_ACCESS_TOKEN=... when running tests');
+        }
         
         $meta = new Meta;
         $meta->user_id = 1;

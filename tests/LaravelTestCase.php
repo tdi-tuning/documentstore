@@ -1,7 +1,10 @@
 <?php
 
+namespace Tests;
 
-class LaravelTestCase extends Orchestra\Testbench\TestCase
+use Orchestra\Testbench\TestCase;
+
+class LaravelTestCase extends TestCase
 {
 
     protected function getPackageProviders($app)
@@ -28,16 +31,15 @@ class LaravelTestCase extends Orchestra\Testbench\TestCase
             'access_token'  => 'testkey',
             'meta_table'    => 'docstore_meta',
             'meta_table_id' => 'id',
-            'meta_model'    => '\Meta'
+            'meta_model'    => '\\Tests\\Meta'
         ]);
     }
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
-        $this->artisan('migrate', [
-            '--database' => 'testbench',
-            '--realpath' => realpath(__DIR__."/../src/migrations"),
-        ]);
+        
+        $this->loadMigrationsFrom(realpath(__DIR__."/../src/migrations"));
+        $this->artisan('migrate', ['--database' => 'testbench'])->run();
     }
 }
