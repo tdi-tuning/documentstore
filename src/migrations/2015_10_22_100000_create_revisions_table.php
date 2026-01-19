@@ -2,7 +2,7 @@
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-
+use Illuminate\Support\Facades\Schema;
 
 class CreateRevisionsTable extends Migration
 {
@@ -29,6 +29,6 @@ class CreateRevisionsTable extends Migration
      */
     public function down()
     {
-        Schema::drop('docstore_revisions');
+        Schema::dropIfExists('docstore_revisions');
     }
 }

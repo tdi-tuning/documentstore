@@ -1,20 +1,22 @@
 <?php
 
+namespace Tests\Integration\Dropbox;
+
+use PHPUnit\Framework\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-
 use DocumentStore\Dropbox\DropboxHTTPHandler;
 use DocumentStore\Dropbox\DropboxManager;
 
-
-class DropboxManagerTest extends PHPUnit_Framework_TestCase {
+class DropboxManagerTest extends TestCase {
 
     private $container = [];
+    private $dropboxManager;
 
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

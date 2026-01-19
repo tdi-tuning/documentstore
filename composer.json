@@ -1,23 +1,26 @@
 {
-	"name": "jawb/DocumentStore",
+	"name": "jawb/documentstore",
 	"description": "DocumentStore Dropbox manager",
 	"license": "MIT",
 	"type": "project",
 	"require": {
-        "illuminate/container": "^5.1",
-		"illuminate/database": "^5.1",
-		"guzzlehttp/guzzle": "^6.1",
-		"dfridrich/php-mime-type": "^1.0"
+        "illuminate/container": "^10.0",
+		"illuminate/database": "^10.0",
+		"guzzlehttp/guzzle": "^7.0",
+		"dfridrich/php-mime-type": "^3.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^5.0",
-		"laravel/laravel": "^5.1",
-		"orchestra/testbench": "~3.0",
-		"apigen/apigen": "^4.1"
+        "phpunit/phpunit": "^10.0",
+		"orchestra/testbench": "^8.0"
     },
 	"autoload": {
         "psr-4": {
             "DocumentStore\\": "src/DocumentStore"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
         }
     }
 }

@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Database\Eloquent\Model;
+namespace Tests;
 
+use Illuminate\Database\Eloquent\Model;
 
 class Meta extends Model {
 
@@ -10,6 +11,6 @@ class Meta extends Model {
 
     public function user()
     {
-        return $this->belongsTo('App\User');
+        return $this->belongsTo('Tests\User');
     }
 }

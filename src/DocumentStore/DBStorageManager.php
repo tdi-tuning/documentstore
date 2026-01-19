@@ -2,6 +2,7 @@
 
 use DocumentStore\Models\File;
 use DocumentStore\Models\Revision;
+use Illuminate\Support\Facades\DB;
 
 
 class DBStorageManager
@@ -16,7 +17,7 @@ class DBStorageManager
     public function create($result, $meta=null)
     {
 
-        \DB::beginTransaction();
+        DB::beginTransaction();
 
         try {
             if ($meta) $meta->save();
@@ -35,11 +36,11 @@ class DBStorageManager
             $file->revision_id = $rev->id;
             $file->save();
         } catch (\Exception $e) {
-           \DB::rollback();
+           DB::rollback();
            return false;
         }
 
-        \DB::commit();
+        DB::commit();
 
         return true;
     }
@@ -156,7 +157,7 @@ class DBStorageManager
     {
         $file = File::where('path', $result->path_lower)->first();
 
-        \DB::beginTransaction();
+        DB::beginTransaction();
 
         try {
             if ($meta) $meta->save();
@@ -172,11 +173,11 @@ class DBStorageManager
             $file->save();
 
         } catch (\Exception $e) {
-            \DB::rollback();
+            DB::rollback();
             return false;
         }
 
-        \DB::commit();
+        DB::commit();
 
         return true;
     }

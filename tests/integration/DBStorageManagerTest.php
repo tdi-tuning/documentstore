@@ -1,10 +1,10 @@
 <?php
 
-require_once __DIR__.'/../LaravelTestCase.php';
+namespace Tests\Integration;
 
+use Tests\LaravelTestCase;
 use DocumentStore\DBStorageManager;
 use DocumentStore\Models\File;
-
 
 class DBStorageManagerTest extends LaravelTestCase
 {
@@ -18,10 +18,10 @@ class DBStorageManagerTest extends LaravelTestCase
         $this->assertTrue($result);
         $file = File::find(1);
         $revision = $file->revisions->first();
-        $this->assertEquals($file->path, '/homework/math/prime_numbers.txt');
-        $this->assertEquals($revision->rev, 'a1c10ce0dd78');
-        $this->assertEquals($revision->type, 'C');
-        $this->assertEquals($revision->id, $file->revision_id);
+        $this->assertEquals('/homework/math/prime_numbers.txt', $file->path);
+        $this->assertEquals('a1c10ce0dd78', $revision->rev);
+        $this->assertEquals('C', $revision->type);
+        $this->assertEquals($file->revision_id, $revision->id);
     }
 
     public function testUpdate()
@@ -39,11 +39,11 @@ class DBStorageManagerTest extends LaravelTestCase
         $this->assertTrue($result);
         $file = File::find(1);
         $revisions = $file->revisions;
-        $this->assertEquals($revisions[0]->rev, 'a1c10ce0dd78');
-        $this->assertEquals($revisions[0]->type, 'C');
-        $this->assertEquals($revisions[1]->rev, 'a1c10ce0dd79');
-        $this->assertEquals($revisions[1]->type, 'U');
-        $this->assertEquals($revisions[1]->id, $file->revision_id);
+        $this->assertEquals('a1c10ce0dd78', $revisions[0]->rev);
+        $this->assertEquals('C', $revisions[0]->type);
+        $this->assertEquals('a1c10ce0dd79', $revisions[1]->rev);
+        $this->assertEquals('U', $revisions[1]->type);
+        $this->assertEquals($file->revision_id, $revisions[1]->id);
     }
 
     public function testRestoreAndRevisions()
@@ -68,7 +68,7 @@ class DBStorageManagerTest extends LaravelTestCase
         $this->assertEquals($file->revision_id, $revisions[0]->id);
 
         $revisions = $dbStorageManager->revisions("/homework/math/prime_numbers.txt");
-        $this->assertEquals(sizeof($revisions), 2);
+        $this->assertEquals(2, sizeof($revisions));
         $this->assertTrue($revisions[0]['current']);
     }
 }
